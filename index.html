@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS AI Generator v2.0</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet" />
+  
+</head>
+<body>
+
+<header>
+  <div style="display:flex; align-items:center; gap:15px;">
+    <div class="logo-gem"></div>
+    <div>
+      <h1 style="font-family:var(--disp); font-size:16px; color:var(--cyan)">CSS.AI GENERATOR</h1>
+      <p style="font-family:var(--ui); font-size:10px; color:var(--txt-muted)">V2.0 // AI INTEGRATION</p>
+    </div>
+  </div>
+  <button id="gen-btn" style="padding: 5px 15px;" onclick="toggleAgent()">AGENT IA</button>
+</header>
+
+<div class="workspace">
+  <div class="main-area">
+    <div class="panel">
+      <div class="loading-bar" id="load-1"></div>
+      <div class="plabel"><span class="pdot"></span> 01 // PROMPT</div>
+      <textarea id="prompt-input" placeholder="Ex: Botão neon futurista com efeito hover..."></textarea>
+      <button id="gen-btn" onclick="generateCSS()">GERAR COMPONENTE</button>
+    </div>
+
+    <div class="panel">
+      <div class="plabel" style="color:var(--green)"><span class="pdot"></span> 02 // PREVIEW</div>
+      <div class="preview-container" id="preview-box">
+        <span style="color:var(--txt-dim)">Aguardando geração...</span>
+      </div>
+    </div>
+
+    <div class="panel panel-css">
+      <div class="css-section">
+        <div class="plabel" style="color:var(--pink)"><span class="pdot"></span> 03 // CSS CODE</div>
+        <div id="css-out">// O código aparecerá aqui...</div>
+      </div>
+      <div class="css-section" style="border-left: 1px solid var(--border)">
+        <div class="plabel" style="color:var(--purple)"><span class="pdot"></span> 04 // INFO</div>
+        <div id="info-out" style="font-size: 12px; color: var(--txt-muted)">Detalhes técnicos do componente.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="agent-sidebar" id="sidebar">
+    <div style="padding: 20px;">
+      <h3 style="color:var(--purple); font-family:var(--disp); font-size:14px; margin-bottom:20px;">AI ASSISTANT</h3>
+      <div id="chat-msgs">
+        <div class="msg-bubble">Estou pronto para refinar seu CSS. Gere algo primeiro!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style id="runtime-css"></style>
+<script src="./script/main.js"></script>
+
+
+</body>
+</html>
